@@ -71,7 +71,39 @@ This repository contains the active implementation of:
 The codebase is evolving toward a full CDE platform with stronger versioning, model workflows, and project-level governance features.
 
 ---
-
+## Local development setup
+### Prerequisites
+- Python 3.12+
+- Node.js 20+
+- npm
+### 1) Configure environment
+```bash
+cp .env.example .env
+```
+### 2) Install backend dependencies
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python backend/backend/manage.py migrate
+```
+### 3) Install frontend and root runner dependencies
+```bash
+npm install --prefix frontend/frontend_src
+npm install
+```
+### 4) Run frontend + backend with one command
+```bash
+npm run dev
+```
+- Backend: http://localhost:8000
+- Frontend: http://localhost:5173
+### Optional: run services separately
+```bash
+python backend/backend/manage.py runserver
+npm run dev --prefix frontend/frontend_src
+```
+---
 ## Contact / Ownership
 
 Maintained by **Vasile-Corjan**.  
