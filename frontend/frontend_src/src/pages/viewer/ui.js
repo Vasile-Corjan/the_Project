@@ -843,7 +843,7 @@ async function fetchProjectName(projectId) {
 }
 
 export async function crumbleMenu() {
-  const headerMenu = document.querySelector('.appHeader-menu');
+  const headerMenu = document.querySelector('.viewer-appHeader-menu');
   if (!headerMenu) return;
   
   headerMenu.innerHTML = ''; // Clear existing content

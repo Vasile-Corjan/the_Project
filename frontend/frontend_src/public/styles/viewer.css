@@ -10,7 +10,7 @@ body {
   width: 100%;
   height: 100%;
 }
-.appHeader {
+.viewer-appHeader {
   position: fixed;
   top: 0;
   left: 0;
@@ -26,7 +26,7 @@ body {
   z-index: 100;
 }
 
-.appHeader-bar {
+.viewer-appHeader-bar {
   width: 100%;
   max-width: 1200px; /* Constrains the width for larger screens */
   display: flex;
@@ -34,7 +34,7 @@ body {
   align-items: center;
 }
 
-.appHeader-menu {
+.viewer-appHeader-menu {
   flex: 1;
   display: flex;
   justify-content: center; /* This centers the breadcrumb in the menu area */
@@ -60,7 +60,7 @@ body {
   white-space: nowrap; /* Prevent wrapping */
   overflow: hidden;
   text-overflow: ellipsis; /* Add ellipsis for long text */
-  max-width: 150px; /* Limit width */
+  max-width: 100%;
   margin: 0 5px 0 5px;
 }
 
@@ -70,7 +70,7 @@ body {
     max-width: 100px; /* Smaller on mobile */
   }
   
-  .appHeader-bar {
+  .viewer-appHeader-bar {
     padding: 0 8px;
   }
 }

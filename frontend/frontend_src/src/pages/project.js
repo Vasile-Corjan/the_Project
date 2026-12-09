@@ -318,11 +318,9 @@ async function deleteFile(projectId, fileId){
   if(!response.ok){
     throw new Error(`Failed to delete file: ${response.status}`);
   };
-
-  await refreshFilesList(projectId);
 }
 
-async function  refreshFilesList(projectId){
+async function refreshFilesList(projectId){
   const response = await authenticatedFetch(`http://localhost:8000/api/projects/${projectId}/files/`);
 
   if(!response.ok){
@@ -379,10 +377,20 @@ async function  refreshFilesList(projectId){
         deleteCell.appendChild(deleteButton);
         row.appendChild(deleteCell)
 
-        deleteButton.addEventListener('click', () => {
-          if (confirm(`Are you sure you want to remove the file ${fileName}`)){
-            deleteFile(projectId, file.id);
+        deleteButton.addEventListener('click', async () => {
+          if (!confirm(`Are you sure you want to remove the file ${fileName}`)){
+            return;
           }
+          deleteButton.disabled = true;
+          try {
+            await deleteFile(projectId, file.id);
+            await refreshFilesList(projectId);
+          } catch(error) {
+            console.error('Error delete the file', error);
+            alert('Failed to delete the file. Please try again');
+            deleteButton.disabled = false;
+          }
+          
         })
         
         filesTable.append(row);
